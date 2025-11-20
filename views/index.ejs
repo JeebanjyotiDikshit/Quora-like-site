@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Posts</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <% console.log(posts); %>
+    <h1> Quora Posts </h1>
+
+    <div class="posts">
+        <% for(postId in posts) { %>
+            <% console.log(posts[postId]) %>
+            <div class="post">
+                <h3 class="username"> @ <%= posts[postId].username %> </h3>
+                <p><%=posts[postId].content%></p>
+                <a href="/posts/<%=posts[postId].id%>"> see full post </a>  &nbsp; &nbsp;
+                <a href="/posts/<%=posts[postId].id%>/edit"> edit post </a>  &nbsp; &nbsp;
+                <br><br>
+                <form method="post" action="/posts?id=<%=posts[postId].id%>&_method=delete">
+                    <button id="deleteBtn"> delete post </button>
+                </form>
+            </div>
+        <% } %>
+    </div>
+    <br>
+    <a href="http://localhost:3000/posts/new"> write new post </a>
+    
+    <script>
+
+    </script>
+</body>
+</html>

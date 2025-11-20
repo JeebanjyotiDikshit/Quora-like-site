@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>write new post</title>
+</head>
+<body>
+    <h1> <i> @<%= post.username %> </i> </h1>
+    <br><br>
+    <form method="post" action="/posts?_method=patch&id=<%=post.id%>">
+        <!-- <input type="hidden" value="patch" name="method"> -->
+        <textarea placeholder="enter content" name = "content"><%= post.content %></textarea>
+        <br><br>
+        <button type="submit"> Submit </button>
+    </form>
+</body>
+</html>
